@@ -1,1 +1,349 @@
 regression_study_hub.html
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحليل الانحدار الخطي البسيط | د. بشار الطالب - جامعة الموصل</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+    }
+    .blueprint-bg {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .math-box {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    .math-inline {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-weight: 700;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.9em;
+      line-height: 1.15;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 1px;
+    }
+    .frac > span:last-child {
+      padding: 1px 4px 0;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0284c7; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 blueprint-bg min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER & MAIN TABS ==================== -->
+  <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20 text-white font-extrabold text-xl">
+          Ŷ
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight">
+            تحليل الانحدار الخطي البسيط (S.L.R)
+          </h1>
+          <p class="text-xs text-slate-400">
+            جامعة الموصل — قسم الإحصاء والمعلوماتية | د. بشار الطالب
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Main Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 bg-slate-950/75 p-1.5 rounded-2xl border border-slate-800" role="tablist">
+        <button id="main-tab-lectures" onclick="switchMainTab('lectures')" class="main-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-sky-600 text-white shadow">
+          📚 المحاضرات
+        </button>
+        <button id="main-tab-topics" onclick="switchMainTab('topics')" class="main-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:bg-slate-800 hover:text-white">
+          🧩 المواضيع
+        </button>
+        <button id="main-tab-examples" onclick="switchMainTab('examples')" class="main-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:bg-slate-800 hover:text-white">
+          📝 الأمثلة والاختبار
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ================================================================ -->
+    <!-- TAB 1: المحاضرات (Lectures 7, 8, 9, 10)                           -->
+    <!-- ================================================================ -->
+    <section id="section-lectures" class="space-y-6">
+      <!-- Sub-selector for 4 lectures -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <button id="lec-btn-7" onclick="switchLecture(7)" class="lec-btn text-right p-4 rounded-2xl border-2 border-sky-500 bg-sky-950/40 transition shadow-md">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300">المحاضرة 7</span>
+            <span class="text-sky-400 text-xs">●</span>
+          </div>
+          <h2 class="font-extrabold text-white text-sm">فترات الثقة واختبار الفرضيات</h2>
+          <p class="text-[11px] text-slate-400 mt-1">Confidence Intervals</p>
+        </button>
+
+        <button id="lec-btn-8" onclick="switchLecture(8)" class="lec-btn text-right p-4 rounded-2xl border border-slate-800 bg-slate-900/70 hover:border-slate-600 transition">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300">المحاضرة 8</span>
+            <span class="text-slate-600 text-xs">●</span>
+          </div>
+          <h2 class="font-extrabold text-white text-sm">تحليل التباين (ANOVA)</h2>
+          <p class="text-[11px] text-slate-400 mt-1">ANOVA, F vs t & R²</p>
+        </button>
+
+        <button id="lec-btn-9" onclick="switchLecture(9)" class="lec-btn text-right p-4 rounded-2xl border border-slate-800 bg-slate-900/70 hover:border-slate-600 transition">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300">المحاضرة 9</span>
+            <span class="text-slate-600 text-xs">●</span>
+          </div>
+          <h2 class="font-extrabold text-white text-sm">الارتباط وعدم الملاءمة</h2>
+          <p class="text-[11px] text-slate-400 mt-1">Lack of Fit & Max R²</p>
+        </button>
+
+        <button id="lec-btn-10" onclick="switchLecture(10)" class="lec-btn text-right p-4 rounded-2xl border border-slate-800 bg-slate-900/70 hover:border-slate-600 transition">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">المحاضرة 10</span>
+            <span class="text-slate-600 text-xs">●</span>
+          </div>
+          <h2 class="font-extrabold text-white text-sm">الإمكان الأعظم (M.L)</h2>
+          <p class="text-[11px] text-slate-400 mt-1">Maximum Likelihood</p>
+        </button>
+      </div>
+
+      <!-- ===== Lecture 7 ===== -->
+      <div id="lec-content-7" class="space-y-5">
+        <div class="rounded-2xl bg-gradient-to-l from-sky-900/60 to-slate-900 border border-sky-500/30 p-6">
+          <h3 class="text-xl font-extrabold text-white mb-2">القاعدة العامة لفترات الثقة (Confidence Limits)</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            تهدف عملية التقدير بفترة إلى إيجاد حد أدنى (<span class="math-inline">L</span>) وحد أعلى (<span class="math-inline">U</span>) نكون واثقين باحتمال <span class="math-inline">1 − α</span> بأن القيمة الحقيقية للمعلم تقع بينهما، وتمثل هذه الحدود <strong>منطقة قبول الفرضية العدمية <span class="math-inline">H₀</span></strong>. وكلما زاد حجم العينة (<span class="math-inline">n</span>) تضيق فترة الثقة وتزداد دقة التقدير.
+          </p>
+          <div class="math-box bg-slate-950/80 border border-sky-500/30 rounded-xl p-4 text-center text-sky-300 font-bold text-base sm:text-lg">
+            Pr(L ≤ θ ≤ U) = 1 − α &nbsp;&nbsp;|&nbsp;&nbsp; θ̂ ± t(α/2, n−2) · S(θ̂)
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-800 font-extrabold text-white text-sm sm:text-base">
+            جدول المقارنة النهائي لحدود الثقة
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-right">
+              <thead class="bg-slate-800/80 text-slate-300">
+                <tr>
+                  <th class="px-4 py-3">المعلم</th>
+                  <th class="px-4 py-3">التوزيع</th>
+                  <th class="px-4 py-3">الصيغة النهائية لحدود الثقة</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 text-slate-200">
+                <tr>
+                  <td class="px-4 py-3 font-bold text-sky-400">الميل β₁ (Slope)</td>
+                  <td class="px-4 py-3"><span class="math-inline">t(α/2, n−2)</span></td>
+                  <td class="px-4 py-3"><span class="math-inline">β̂₁ ± t(α/2, n−2) · S(β̂₁)</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-bold text-sky-400">القاطع β₀ (Intercept)</td>
+                  <td class="px-4 py-3"><span class="math-inline">t(α/2, n−2)</span></td>
+                  <td class="px-4 py-3"><span class="math-inline">β̂₀ ± t(α/2, n−2) · S(β̂₀)</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-bold text-sky-400">متوسط الاستجابة E(Y₀) عند X₀</td>
+                  <td class="px-4 py-3"><span class="math-inline">t(α/2, n−2)</span></td>
+                  <td class="px-4 py-3"><span class="math-inline">ŷ₀ ± t(α/2, n−2) · S(ŷ₀)</span></td>
+                </tr>
+                <tr class="bg-amber-950/20">
+                  <td class="px-4 py-3 font-bold text-amber-400">تباين المجتمع σ²</td>
+                  <td class="px-4 py-3"><span class="math-inline">χ²(n−2)</span> (غير متماثل)</td>
+                  <td class="px-4 py-3 math-box text-xs sm:text-sm">
+                    <span class="frac"><span>(n−2)·MSE</span><span>χ²(α/2, n−2)</span></span> ≤ σ² ≤ <span class="frac"><span>(n−2)·MSE</span><span>χ²(1−α/2, n−2)</span></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+          <h4 class="font-extrabold text-white text-sm sm:text-base mb-3">القوانين المساعدة والأخطاء المعيارية</h4>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs math-box text-slate-200">
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <div class="text-slate-400 font-sans font-bold text-[11px]">مجاميع المربعات</div>
+              <div>S_xx = ΣXᵢ² − (ΣXᵢ)² / n</div>
+              <div>S_yy = ΣYᵢ² − (ΣYᵢ)² / n</div>
+              <div>S_xy = ΣXᵢYᵢ − (ΣXᵢ)(ΣYᵢ) / n</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <div class="text-slate-400 font-sans font-bold text-[11px]">تقدير المعالم</div>
+              <div>β̂₁ = S_xy / S_xx</div>
+              <div>β̂₀ = Ȳ − β̂₁ · X̄</div>
+              <div>MSE = σ̂² = (S_yy − β̂₁·S_xy) / (n−2)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1 sm:col-span-2 lg:col-span-1">
+              <div class="text-slate-400 font-sans font-bold text-[11px]">التباينات المقدرة</div>
+              <div>S²(β̂₁) = MSE / S_xx</div>
+              <div>S²(β̂₀) = MSE · [1/n + X̄² / S_xx]</div>
+              <div>S²(ŷ₀) = MSE · [1/n + (X₀ − X̄)² / S_xx]</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-amber-500/50 bg-amber-950/25 p-5">
+          <h4 class="font-extrabold text-amber-300 mb-2">⚠️ تنبيهات مطبات ملزمة د. بشار (المحاضرة 7)</h4>
+          <ul class="text-sm text-amber-100/90 space-y-1.5 list-disc pr-5">
+            <li>قيمة <span class="math-inline">β̂₁</span> كُتبت مرة <span class="math-inline">1.1369</span> ومرة <span class="math-inline">1.1396</span>؛ القيمة الصحيحة هي <strong><span class="math-inline">1.1396</span></strong>.</li>
+            <li>في قانون <span class="math-inline">MSE</span> كُتب <span class="math-inline">S_yy = 3.284</span> خطأً، والصحيح <strong><span class="math-inline">3284</span></strong>.</li>
+            <li>في اختبار <span class="math-inline">H₀: β₀ = 100</span> كُتبت <span class="math-inline">β₁</span> بدل <span class="math-inline">β₀</span> سهواً.</li>
+            <li>في تباين المجتمع <span class="math-inline">σ²</span>: مقام الحد الأدنى هو <strong><span class="math-inline">χ²(α/2)</span></strong> (الأكبر)، ومقام الحد الأعلى هو <strong><span class="math-inline">χ²(1−α/2)</span></strong> (الأصغر).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ===== Lecture 8 ===== -->
+      <div id="lec-content-8" class="hidden space-y-5">
+        <div class="rounded-2xl bg-gradient-to-l from-indigo-900/60 to-slate-900 border border-indigo-500/30 p-6">
+          <h3 class="text-xl font-extrabold text-white mb-2">تجزئة التباين الكلي (Partitioning of Variance)</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-3">
+            ينقسم الانحراف الكلي عن المتوسط إلى انحراف مفسّر بالانحدار وخطأ عشوائي. عند التربيع والجمع ينعدم الحد التبادلي:
+            <span class="math-inline">Σ(Ŷᵢ − Ȳ)eᵢ = ΣeᵢŶᵢ − ȲΣeᵢ = 0 − Ȳ(0) = 0</span>
+          </p>
+          <div class="math-box bg-slate-950/80 border border-indigo-500/30 rounded-xl p-4 text-center text-indigo-300 font-bold text-base sm:text-lg">
+            SST = SSR + SSE &nbsp;&nbsp;|&nbsp;&nbsp; Σ(Yᵢ − Ȳ)² = Σ(Ŷᵢ − Ȳ)² + Σ(Yᵢ − Ŷᵢ)²
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-800 font-extrabold text-white text-sm sm:text-base">
+            جدول تحليل التباين (ANOVA Table) لاختبار <span class="math-inline">H₀: β₁ = 0</span> مقابل <span class="math-inline">H₁: β₁ ≠ 0</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-right">
+              <thead class="bg-slate-800/80 text-slate-300">
+                <tr>
+                  <th class="px-4 py-3">مصدر التباين (S.O.V.)</th>
+                  <th class="px-4 py-3">d.f.</th>
+                  <th class="px-4 py-3">SS</th>
+                  <th class="px-4 py-3">MS</th>
+                  <th class="px-4 py-3">Cal. F</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 text-slate-200">
+                <tr>
+                  <td class="px-4 py-3 font-bold text-indigo-400">الانحدار R(X₁)</td>
+                  <td class="px-4 py-3">1</td>
+                  <td class="px-4 py-3 math-inline">SSR = β̂₁·S_xy = β̂₁²·S_xx</td>
+                  <td class="px-4 py-3 math-inline">MSR = SSR / 1</td>
+                  <td class="px-4 py-3 font-bold text-sky-400 math-inline">MSR / MSE</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-bold text-rose-400">الخطأ (Error)</td>
+                  <td class="px-4 py-3 math-inline">n − 2</td>
+                  <td class="px-4 py-3 math-inline">SSE = SST − SSR</td>
+                  <td class="px-4 py-3 math-inline">MSE = SSE / (n − 2)</td>
+                  <td class="px-4 py-3">—</td>
+                </tr>
+                <tr class="bg-slate-800/40 font-bold">
+                  <td class="px-4 py-3">الكلي (Total)</td>
+                  <td class="px-4 py-3 math-inline">n − 1</td>
+                  <td class="px-4 py-3 math-inline">SST = S_yy</td>
+                  <td class="px-4 py-3">—</td>
+                  <td class="px-4 py-3">—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-2.5">
+            <h4 class="font-extrabold text-sky-300">التكافؤ بين F و t وتفوق اختبار t</h4>
+            <div class="math-box bg-slate-950 p-3 rounded-xl text-center text-sky-300 text-xs sm:text-sm font-bold">
+              Cal. F = [Cal. t]² &nbsp;|&nbsp; Tab. F(α, 1, n−2) = t²(α/2, n−2)
+            </div>
+            <p class="text-xs text-slate-300 font-bold">يتفوق اختبار t في 4 نقاط رئيسية:</p>
+            <ul class="text-xs text-slate-300 list-disc pr-5 space-y-1">
+              <li>اختبار الفرضيات ذات الطرف الواحد (<span class="math-inline">H₁: β₁ &gt; 0</span> أو <span class="math-inline">&lt; 0</span>).</li>
+              <li>اختبار قيمة غير صفرية للميل (<span class="math-inline">H₀: β₁ = β₁₀</span>).</li>
+              <li>بناء فترات الثقة للميل <span class="math-inline">β₁</span>.</li>
+              <li>اختبار معنوية القاطع (<span class="math-inline">H₀: β₀ = 0</span>).</li>
+            </ul>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-2.5">
+            <h4 class="font-extrabold text-emerald-300">معامل التحديد R² وعلاقته بالارتباط</h4>
+            <div class="math-box bg-slate-950 p-3 rounded-xl text-center text-emerald-300 text-xs sm:text-sm font-bold">
+              R² = SSR / SST &nbsp;|&nbsp; 0 ≤ R² ≤ 1 &nbsp;|&nbsp; R = r(y, ŷ) = |r_xy|
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              يقيس نسبة التباين الكلي في <span class="math-inline">Y</span> التي يفسرها نموذج الانحدار عبر <span class="math-inline">X</span>.
+            </p>
+            <div class="p-3 rounded-xl bg-amber-950/30 border border-amber-500/40 text-xs text-amber-200">
+              <strong>مطب التفسير:</strong> <span class="math-inline">R² = 0</span> يعني انعدام العلاقة <em>الخطية</em> فقط، ولا يمنع وجود علاقة غير خطية قوية (مثل منحنى تربيعي).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Lecture 9 (NEW!) ===== -->
+      <div id="lec-content-9" class="hidden space-y-5">
+        <div class="rounded-2xl bg-gradient-to-l from-amber-900/50 to-slate-900 border border-amber-500/30 p-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold mb-2">المحاضرة (9)</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-2">الارتباط والانحدار واختبار عدم الملاءمة (Lack of Fit Test)</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            تربط هذه المحاضرة بين معامل الارتباط الخطي <span class="math-inline">r</span> والميل <span class="math-inline">β̂₁</span>، وتوضح كيفية تجزئة الخطأ الكلي (<span class="math-inline">SSe</span>) لفحص ما إذا كان النموذج الخطي ملائماً للبيانات فعلاً أم لا.
+          </p>
+        </div>
+
+        <!-- r vs beta1 & ANOVA in terms of r -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+            <h4 class="font-extrabold text-amber-300">1. العلاقة بين r والميل β̂₁</h4>
+            <div class="math-box bg-slate-950 border border-slate-800 rounded-xl p-3 text-center text-sky-300 text-sm font-bold">
+              β̂₁ = r · √(S_yy / S_xx) &nbsp;&nbsp;|&nbsp;&nbsp; W = √(S_yy / S_xx)
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              الميل <span class="math-inline">β̂₁</span> هو ببساطة صورة موزونة من معامل الارتباط <span class="math-inline">r</span>، حيث <span class="math-inline">W</span> هو الوزن التبايني لتوحيد المقياس بين <span class="math-inline">X</span> و <span class="math-inline">Y</span>.
+            </p>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+    
